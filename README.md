@@ -11,6 +11,7 @@ JDK 17+ and Maven are required. Maven downloads its build plugins; the resulting
 ```sh
 git clone https://github.com/aistudio12/socialmediascraper-java-planner.git
 cd socialmediascraper-java-planner
+git checkout v0.1.1
 javac -encoding UTF-8 -d /tmp/socialplan-checks src/main/java/io/github/aistudio12/socialplan/RequestPlanner.java src/test/java/io/github/aistudio12/socialplan/PlannerChecks.java
 java -cp /tmp/socialplan-checks io.github.aistudio12.socialplan.PlannerChecks
 mvn -B package -DskipTests
@@ -40,12 +41,10 @@ https://socialmediascraper.org/v1/youtube/profile?channel_id=UC_SYNTHETIC_EXAMPL
 
 `Plan` exposes the operation ID, GET method, immutable URI and header map, and snapshot version. No request is sent by constructing or printing it. Java field names such as `channelId` map to exact wire keys such as `channel_id`; this does not make `channelId` an accepted REST query parameter.
 
-| Java method | Required identifiers | Optional fields |
-| --- | --- | --- |
-| `youtubeProfile` | at least one of channelId, handle, url | cacheMaxAge |
-| `instagramProfile` | handle | nullable Boolean trim, cacheMaxAge |
-| `tikTokProfile` | handle or userId | cacheMaxAge |
-| `redditSearch` | query | filter, sort, timeframe, nullable Boolean trim, explicit after cursor |
+- `youtubeProfile`: at least one of channelId, handle or url; optional cacheMaxAge.
+- `instagramProfile`: required handle; optional nullable Boolean trim and cacheMaxAge.
+- `tikTokProfile`: handle or userId; optional cacheMaxAge.
+- `redditSearch`: required query; optional filter, sort, timeframe, nullable Boolean trim and explicit after cursor.
 
 Null/empty optional strings are omitted; `Boolean.FALSE` is retained as `trim=false`. `cacheMaxAge` permits 1d/3d/7d/14d/30d. Reddit filter permits posts/comments, sort permits relevance/new/top/comment_count, and timeframe permits all/day/week/month/year. Inputs use UTF-8 query encoding; malformed UTF-16, missing identifiers, unsupported enums and unsafe metadata raise `IllegalArgumentException` without echoing input. Blank-only identifiers are conservatively rejected by this helper. Null Boolean omits the field; it does not mean false.
 
@@ -59,9 +58,30 @@ Installing this MIT library and constructing plans are free. Actual SocialMediaS
 
 [Twenty scenario guides](https://github.com/aistudio12/socialmediascraper-mcp/blob/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/docs/skills/index.md) cover broader workflows and their restrictions. The separate [Python](https://github.com/aistudio12/socialmediascraper-mcp) and [Node MCP adapters](https://github.com/aistudio12/socialmediascraper-mcp-node) provide discovery and request previews for the full bundled catalog; they are not dependencies of this Java library.
 
-## Distribution status
+## Install the published JitPack version
 
-The first fixed source tag `v0.1.0` passed 23 checks and JitPack built it successfully, but its JARs omitted the full MIT notice. Use the `v0.1.1` packaging correction once its registry consumer is verified; the original tag is retained. The source code has not changed. JitPack is a separate repository; publication there does not mean Maven Central publication or approval of the paid data service.
+[Public JitPack package](https://jitpack.io/p/aistudio12/socialmediascraper-java-planner) · [Fixed v0.1.1 source](https://github.com/aistudio12/socialmediascraper-java-planner/tree/3dd54ec7328654d004c208a21d6c30b50311d758) · [Actual registry-install CI](https://github.com/aistudio12/socialmediascraper-java-planner/actions/runs/46509116764)
+
+Add the repository to your Maven `repositories` section and the dependency to `dependencies`:
+
+```xml
+<repository>
+  <id>jitpack.io</id>
+  <url>https://jitpack.io</url>
+</repository>
+```
+
+```xml
+<dependency>
+  <groupId>com.github.aistudio12</groupId>
+  <artifactId>socialmediascraper-java-planner</artifactId>
+  <version>v0.1.1</version>
+</dependency>
+```
+
+JitPack built the fixed source commit above and served binary/source JARs with the complete MIT notice embedded at `META-INF/LICENSE`. A public Ubuntu job using a fresh temporary Maven repository downloaded this exact version from JitPack, compared its embedded license, compiled the separate `examples/Consumer.java` against the downloaded JAR and ran the synthetic example successfully. The same job reran all 23 checks. It made no social-data request. This verifies a Java 17 JVM consumer; Android builds were not tested.
+
+The original v0.1.0 tag remains as history; use v0.1.1 for the license-packaging correction. Tags were not moved or rebuilt. The Java implementation is unchanged. JitPack is a separate repository: this is not Maven Central publication or approval of the paid data service. JitPack documents that public artifacts freeze after seven days; the source commit and observed artifact hashes are recorded for verification.
 
 ## License
 
