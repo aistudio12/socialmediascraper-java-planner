@@ -16,7 +16,7 @@ Maven downloads `dev.langchain4j:langchain4j-core:1.24.1` from Central and the a
 
 The executable derives four SDK tool specifications, verifies the explicit parameter names and required idempotency identifier, then directly calls the Java preview methods. It checks all four mappings plus boolean preservation, Unicode encoding and invalid identifiers/enums. The Java 17-only `SecurityManager` diagnostic rejects connections during those local tool calls and reports attempted connections. That deprecated diagnostic is a test aid, not a production sandbox or future-JDK support promise. Dependency downloads and SDK initialization happen before it is installed.
 
-Verification is recorded by the repository's **LangChain4j offline example** workflow. Do not infer success merely from this README or an unexecuted assertion. No LLM chose or executed a tool, and JSON argument dispatch through an AI Service is not exercised by the direct method calls.
+Observed in the [public Ubuntu / Java 17 run](https://github.com/aistudio12/socialmediascraper-java-planner/actions/runs/46515518497) at source `7fd549b11cfa850d2185bfb84de65be2eea958e2`: `LANGCHAIN4J_CHECKS_OK=25`, `TOOL_CONNECTION_ATTEMPTS=0`, and Maven `BUILD SUCCESS`. These are 25 explicit main-program assertions, not 25 JUnit test methods. SLF4J used its no-op logger; Java emitted the expected deprecated-SecurityManager warning. No LLM chose or executed a tool, and JSON argument dispatch through an AI Service is not exercised by the direct method calls.
 
 ## Inputs and output
 
