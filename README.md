@@ -14,8 +14,8 @@ cd socialmediascraper-java-planner
 javac -encoding UTF-8 -d /tmp/socialplan-checks src/main/java/io/github/aistudio12/socialplan/RequestPlanner.java src/test/java/io/github/aistudio12/socialplan/PlannerChecks.java
 java -cp /tmp/socialplan-checks io.github.aistudio12.socialplan.PlannerChecks
 mvn -B package -DskipTests
-javac -cp target/socialmediascraper-java-planner-0.1.0.jar -d /tmp/socialplan-consumer examples/Consumer.java
-java -cp target/socialmediascraper-java-planner-0.1.0.jar:/tmp/socialplan-consumer Consumer
+javac -cp target/socialmediascraper-java-planner-0.1.1.jar -d /tmp/socialplan-consumer examples/Consumer.java
+java -cp target/socialmediascraper-java-planner-0.1.1.jar:/tmp/socialplan-consumer Consumer
 ```
 
 These executable checks are standard-library `main` tests, not JUnit/Surefire tests. `-DskipTests` does not claim they ran; the explicit `PlannerChecks` command is the test step. Windows classpaths use `;` instead of `:`.
@@ -61,7 +61,7 @@ Installing this MIT library and constructing plans are free. Actual SocialMediaS
 
 ## Distribution status
 
-Source and CI checks are being prepared. No published JitPack artifact or successful registry installation is claimed yet. Once verified, this section will show the exact immutable source tag, Maven coordinates and actual install evidence. JitPack is a separate repository; publication there does not mean Maven Central publication or approval of the paid data service.
+The first fixed source tag `v0.1.0` passed 23 checks and JitPack built it successfully, but its JARs omitted the full MIT notice. Use the `v0.1.1` packaging correction once its registry consumer is verified; the original tag is retained. The source code has not changed. JitPack is a separate repository; publication there does not mean Maven Central publication or approval of the paid data service.
 
 ## License
 

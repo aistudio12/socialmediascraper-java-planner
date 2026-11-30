@@ -3,14 +3,16 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.github.aistudio12</groupId>
   <artifactId>socialmediascraper-java-planner</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <name>SocialMediaScraper Java Request Planner</name>
   <description>Offline request metadata for four selected operations; no HTTP execution or credentials.</description>
   <url>https://socialmediascraper.org/</url>
   <licenses><license><name>MIT</name><url>https://opensource.org/license/mit/</url><distribution>repo</distribution></license></licenses>
-  <scm><url>https://github.com/aistudio12/socialmediascraper-java-planner</url><connection>scm:git:https://github.com/aistudio12/socialmediascraper-java-planner.git</connection><tag>v0.1.0</tag></scm>
+  <scm><url>https://github.com/aistudio12/socialmediascraper-java-planner</url><connection>scm:git:https://github.com/aistudio12/socialmediascraper-java-planner.git</connection><tag>v0.1.1</tag></scm>
   <properties><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
-  <build><plugins>
+  <build>
+    <resources><resource><directory>src/main/resources</directory></resource></resources>
+    <plugins>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-source-plugin</artifactId><version>3.3.1</version><executions><execution><id>sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions></plugin>
   </plugins></build>
