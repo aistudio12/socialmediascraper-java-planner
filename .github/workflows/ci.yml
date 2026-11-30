@@ -31,16 +31,19 @@ jobs:
       - name: Package and test external consumer
         run: |
           mvn -B package -DskipTests
-          jar tf target/socialmediascraper-java-planner-0.1.0.jar
-          javac -cp target/socialmediascraper-java-planner-0.1.0.jar -d /tmp/socialplan-consumer examples/Consumer.java
-          java -cp target/socialmediascraper-java-planner-0.1.0.jar:/tmp/socialplan-consumer Consumer
+          jar tf target/socialmediascraper-java-planner-0.1.1.jar
+          unzip -p target/socialmediascraper-java-planner-0.1.1.jar META-INF/LICENSE | cmp LICENSE -
+          unzip -p target/socialmediascraper-java-planner-0.1.1-sources.jar META-INF/LICENSE | cmp LICENSE -
+          javac -cp target/socialmediascraper-java-planner-0.1.1.jar -d /tmp/socialplan-consumer examples/Consumer.java
+          java -cp target/socialmediascraper-java-planner-0.1.1.jar:/tmp/socialplan-consumer Consumer
       - name: Fresh consumer install from public JitPack
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.registry }}
         run: |
           registry_repo=$(mktemp -d)
-          mvn -B org.apache.maven.plugins:maven-dependency-plugin:3.8.1:get -Dmaven.repo.local="$registry_repo" -Dartifact=com.github.aistudio12:socialmediascraper-java-planner:v0.1.0 -DremoteRepositories=jitpack::default::https://jitpack.io -Dtransitive=false
-          registry_jar="$registry_repo/com/github/aistudio12/socialmediascraper-java-planner/v0.1.0/socialmediascraper-java-planner-v0.1.0.jar"
+          mvn -B org.apache.maven.plugins:maven-dependency-plugin:3.8.1:get -Dmaven.repo.local="$registry_repo" -Dartifact=com.github.aistudio12:socialmediascraper-java-planner:v0.1.1 -DremoteRepositories=jitpack::default::https://jitpack.io -Dtransitive=false
+          registry_jar="$registry_repo/com/github/aistudio12/socialmediascraper-java-planner/v0.1.1/socialmediascraper-java-planner-v0.1.1.jar"
           test -s "$registry_jar"
+          unzip -p "$registry_jar" META-INF/LICENSE | cmp LICENSE -
           javac -cp "$registry_jar" -d /tmp/socialplan-registry-consumer examples/Consumer.java
           java -cp "$registry_jar":/tmp/socialplan-registry-consumer Consumer
           echo REGISTRY_INSTALL_OK
